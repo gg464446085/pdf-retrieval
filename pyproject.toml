@@ -1,0 +1,23 @@
+[project]
+name = "legal-pdf-retrieval"
+version = "0.1.0"
+description = "Article-level structured retrieval pipeline for legal PDF documents."
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2",
+  "pdfplumber>=0.10",
+  "numpy>=1.24",
+  "reportlab>=4",
+  "fastapi>=0.110",
+  "uvicorn>=0.29"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+legal-pdf = "legal_pdf_retrieval.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
